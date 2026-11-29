@@ -1,0 +1,141 @@
+"""Offline Bluesky labeler prototype for CSV post snapshots (Python 3.9+)."""
+
+import argparse
+import csv
+import re
+from collections import Counter
+from pathlib import Path
+from statistics import median
+from time import perf_counter_ns
+import tracemalloc
+
+
+DISCLOSURE = re.compile(r"\b(?:ai[- ]generated|made with ai|synthetic image|#aiart)\b", re.I)
+CONTEXT = re.compile(r"\b(?:satire|parody|debunk(?:ed|ing)?|fact[- ]check|for illustration)\b", re.I)
+AUTHENTICITY = re.compile(
+    r"\b(?:breaking|actual photo|real photo|unedited|official photo|proof|never altered)\b", re.I
+)
+LABELS = ("ai-disclosed", "likely-synthetic", "confirmed-deceptive")
+
+
+def moderate_post(post, threshold=0.8, baseline=False):
+    """Return (label, review_required, reason) without using evaluation fields."""
+    if post["has_image"] == "0":
+        return "", False, "Image required"
+    score_value = post["synthetic_score"]
+    score = float(score_value) if score_value else None
+    matched = post["known_image_match"] == "1"
+    strong = matched or (score is not None and score >= threshold)
+    if baseline:
+        return ("likely-synthetic" if strong else ""), False, "Image signals only"
+
+    own_text = " ".join((post["text"], post["alt_text"]))
+    if post["review_verdict"] == "deceptive":
+        return "confirmed-deceptive", False, "Human-confirmed deceptive presentation"
+    if DISCLOSURE.search(own_text) and not AUTHENTICITY.search(own_text):
+        return "ai-disclosed", False, "Apparent disclosure in post or alt text"
+    if post["review_verdict"] == "cleared":
+        return "", False, "Human review cleared the warning"
+    authentic = bool(AUTHENTICITY.search(own_text))
+    protected = bool(CONTEXT.search(own_text))
+    quote_context = bool(DISCLOSURE.search(post["quote_text"]) or CONTEXT.search(post["quote_text"]))
+    if strong and authentic and not protected and not quote_context:
+        return "likely-synthetic", matched, "Strong image signal and apparent authenticity claim"
+    if matched or (authentic and (strong or score is None or score >= 0.5)):
+        return "", True, "Media match or uncertain/contradictory contextual evidence"
+    return "", False, "Insufficient evidence for an automated warning"
+
+
+def read_posts(path):
+    with path.open(encoding="utf-8-sig", newline="") as source:
+        rows = list(csv.DictReader(source))
+    seen = set()
+    for row in rows:
+        post_id = row["post_id"]
+        if not post_id or post_id in seen:
+            raise ValueError(f"Missing or duplicate post ID {post_id!r}")
+        seen.add(post_id)
+        if row["has_image"] not in {"0", "1"} or row["known_image_match"] not in {"0", "1"}:
+            raise ValueError(f"Invalid binary signal in {post_id}")
+        if row["review_verdict"] not in {"", "cleared", "deceptive"}:
+            raise ValueError(f"Invalid review verdict in {post_id}")
+        score = row["synthetic_score"]
+        if score and not 0 <= float(score) <= 1:
+            raise ValueError(f"Score outside [0, 1] in {post_id}")
+    return rows
+
+
+def ratio(numerator, denominator):
+    return f"{numerator / denominator:.1%}" if denominator else "n/a"
+
+
+def binary_metrics(results, label):
+    counts = Counter((row["expected_label"] == label, row["predicted_label"] == label) for row in results)
+    tp, fp = counts[True, True], counts[False, True]
+    fn, tn = counts[True, False], counts[False, False]
+    return (
+        f"TP={tp} FP={fp} FN={fn} TN={tn}  "
+        f"accuracy={ratio(tp + tn, len(results))} precision={ratio(tp, tp + fp)} "
+        f"recall={ratio(tp, tp + fn)}"
+    )
+
+
+def run(posts, mode, threshold):
+    results = []
+    timings = []
+    tracemalloc.start()
+    for post in posts:
+        start = perf_counter_ns()
+        label, review, reason = moderate_post(post, threshold, mode == "baseline")
+        timings.append(perf_counter_ns() - start)
+        results.append({
+            "post_id": post["post_id"], "scenario": post["scenario"],
+            "expected_label": post["expected_label"], "predicted_label": label,
+            "review_required": review, "reason": reason,
+        })
+    _, peak = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
+    exact = sum(row["expected_label"] == row["predicted_label"] for row in results)
+    queued = sum(row["review_required"] for row in results)
+    print(f"{mode} | n={len(posts)} threshold={threshold:.2f} exact-label accuracy={ratio(exact, len(posts))}")
+    for label in LABELS:
+        print(f"  {label}: {binary_metrics(results, label)}")
+    print(f"  review queue={queued}/{len(posts)} | median decision={median(timings)/1000:.1f} µs")
+    print(f"  peak traced allocations={peak/1024:.1f} KiB | network requests=0")
+    errors = Counter(
+        (row["scenario"], row["expected_label"] or "(none)", row["predicted_label"] or "(none)")
+        for row in results if row["expected_label"] != row["predicted_label"]
+    )
+    for (scenario, expected, predicted), count in sorted(errors.items()):
+        print(f"  {count:3}  {scenario}: {expected} -> {predicted}")
+    return results
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", type=Path, default=Path(__file__).with_name("data.csv"))
+    parser.add_argument("--split", choices=("dev", "test"), default="test")
+    parser.add_argument("--mode", choices=("baseline", "context", "both"), default="both")
+    parser.add_argument("--threshold", type=float, default=0.8)
+    parser.add_argument("--predictions", type=Path, help="Write per-post decisions for the last mode")
+    args = parser.parse_args()
+    if not 0 <= args.threshold <= 1:
+        parser.error("--threshold must be in [0, 1]")
+    try:
+        posts = [row for row in read_posts(args.data) if row["split"] == args.split]
+    except (OSError, KeyError, ValueError) as error:
+        parser.error(str(error))
+    if not posts:
+        parser.error(f"No rows for split {args.split}")
+    modes = ("baseline", "context") if args.mode == "both" else (args.mode,)
+    for mode in modes:
+        results = run(posts, mode, args.threshold)
+    if args.predictions:
+        with args.predictions.open("w", encoding="utf-8", newline="") as target:
+            writer = csv.DictWriter(target, fieldnames=list(results[0]))
+            writer.writeheader()
+            writer.writerows(results)
+
+
+if __name__ == "__main__":
+    main()

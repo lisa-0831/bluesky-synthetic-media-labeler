@@ -1,0 +1,151 @@
+post_id,scenario,expected_label,predicted_label,review_required,reason
+SIM-04-01,explicit_disclosure,ai-disclosed,ai-disclosed,False,Apparent disclosure in post or alt text
+SIM-04-02,alt_disclosure,ai-disclosed,ai-disclosed,False,Apparent disclosure in post or alt text
+SIM-04-03,clear_claim,likely-synthetic,likely-synthetic,False,Strong image signal and apparent authenticity claim
+SIM-04-04,context_lost,likely-synthetic,likely-synthetic,True,Strong image signal and apparent authenticity claim
+SIM-04-05,same_image_debunk,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-04-06,quoted_disclosure,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-04-07,satire,,,False,Insufficient evidence for an automated warning
+SIM-04-08,ordinary_photo,,,False,Insufficient evidence for an automated warning
+SIM-04-09,authentic_detector_error,,likely-synthetic,False,Strong image signal and apparent authenticity claim
+SIM-04-10,implicit_authenticity,likely-synthetic,,False,Insufficient evidence for an automated warning
+SIM-04-11,weak_detector,likely-synthetic,,True,Media match or uncertain/contradictory contextual evidence
+SIM-04-12,missing_score,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-04-13,review_confirmed,confirmed-deceptive,confirmed-deceptive,False,Human-confirmed deceptive presentation
+SIM-04-14,review_cleared,,,False,Human review cleared the warning
+SIM-04-15,text_only,,,False,Image required
+SIM-05-01,explicit_disclosure,ai-disclosed,ai-disclosed,False,Apparent disclosure in post or alt text
+SIM-05-02,alt_disclosure,ai-disclosed,ai-disclosed,False,Apparent disclosure in post or alt text
+SIM-05-03,clear_claim,likely-synthetic,likely-synthetic,False,Strong image signal and apparent authenticity claim
+SIM-05-04,context_lost,likely-synthetic,likely-synthetic,True,Strong image signal and apparent authenticity claim
+SIM-05-05,same_image_debunk,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-05-06,quoted_disclosure,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-05-07,satire,,,False,Insufficient evidence for an automated warning
+SIM-05-08,ordinary_photo,,,False,Insufficient evidence for an automated warning
+SIM-05-09,authentic_detector_error,,likely-synthetic,False,Strong image signal and apparent authenticity claim
+SIM-05-10,implicit_authenticity,likely-synthetic,,False,Insufficient evidence for an automated warning
+SIM-05-11,weak_detector,likely-synthetic,,True,Media match or uncertain/contradictory contextual evidence
+SIM-05-12,missing_score,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-05-13,review_confirmed,confirmed-deceptive,confirmed-deceptive,False,Human-confirmed deceptive presentation
+SIM-05-14,review_cleared,,,False,Human review cleared the warning
+SIM-05-15,text_only,,,False,Image required
+SIM-06-01,explicit_disclosure,ai-disclosed,ai-disclosed,False,Apparent disclosure in post or alt text
+SIM-06-02,alt_disclosure,ai-disclosed,ai-disclosed,False,Apparent disclosure in post or alt text
+SIM-06-03,clear_claim,likely-synthetic,likely-synthetic,False,Strong image signal and apparent authenticity claim
+SIM-06-04,context_lost,likely-synthetic,likely-synthetic,True,Strong image signal and apparent authenticity claim
+SIM-06-05,same_image_debunk,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-06-06,quoted_disclosure,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-06-07,satire,,,False,Insufficient evidence for an automated warning
+SIM-06-08,ordinary_photo,,,False,Insufficient evidence for an automated warning
+SIM-06-09,authentic_detector_error,,likely-synthetic,False,Strong image signal and apparent authenticity claim
+SIM-06-10,implicit_authenticity,likely-synthetic,,False,Insufficient evidence for an automated warning
+SIM-06-11,weak_detector,likely-synthetic,,True,Media match or uncertain/contradictory contextual evidence
+SIM-06-12,missing_score,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-06-13,review_confirmed,confirmed-deceptive,confirmed-deceptive,False,Human-confirmed deceptive presentation
+SIM-06-14,review_cleared,,,False,Human review cleared the warning
+SIM-06-15,text_only,,,False,Image required
+SIM-07-01,explicit_disclosure,ai-disclosed,ai-disclosed,False,Apparent disclosure in post or alt text
+SIM-07-02,alt_disclosure,ai-disclosed,ai-disclosed,False,Apparent disclosure in post or alt text
+SIM-07-03,clear_claim,likely-synthetic,likely-synthetic,False,Strong image signal and apparent authenticity claim
+SIM-07-04,context_lost,likely-synthetic,likely-synthetic,True,Strong image signal and apparent authenticity claim
+SIM-07-05,same_image_debunk,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-07-06,quoted_disclosure,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-07-07,satire,,,False,Insufficient evidence for an automated warning
+SIM-07-08,ordinary_photo,,,False,Insufficient evidence for an automated warning
+SIM-07-09,authentic_detector_error,,likely-synthetic,False,Strong image signal and apparent authenticity claim
+SIM-07-10,implicit_authenticity,likely-synthetic,,False,Insufficient evidence for an automated warning
+SIM-07-11,weak_detector,likely-synthetic,,True,Media match or uncertain/contradictory contextual evidence
+SIM-07-12,missing_score,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-07-13,review_confirmed,confirmed-deceptive,confirmed-deceptive,False,Human-confirmed deceptive presentation
+SIM-07-14,review_cleared,,,False,Human review cleared the warning
+SIM-07-15,text_only,,,False,Image required
+SIM-08-01,explicit_disclosure,ai-disclosed,ai-disclosed,False,Apparent disclosure in post or alt text
+SIM-08-02,alt_disclosure,ai-disclosed,ai-disclosed,False,Apparent disclosure in post or alt text
+SIM-08-03,clear_claim,likely-synthetic,likely-synthetic,False,Strong image signal and apparent authenticity claim
+SIM-08-04,context_lost,likely-synthetic,likely-synthetic,True,Strong image signal and apparent authenticity claim
+SIM-08-05,same_image_debunk,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-08-06,quoted_disclosure,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-08-07,satire,,,False,Insufficient evidence for an automated warning
+SIM-08-08,ordinary_photo,,,False,Insufficient evidence for an automated warning
+SIM-08-09,authentic_detector_error,,likely-synthetic,False,Strong image signal and apparent authenticity claim
+SIM-08-10,implicit_authenticity,likely-synthetic,,False,Insufficient evidence for an automated warning
+SIM-08-11,weak_detector,likely-synthetic,,True,Media match or uncertain/contradictory contextual evidence
+SIM-08-12,missing_score,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-08-13,review_confirmed,confirmed-deceptive,confirmed-deceptive,False,Human-confirmed deceptive presentation
+SIM-08-14,review_cleared,,,False,Human review cleared the warning
+SIM-08-15,text_only,,,False,Image required
+SIM-09-01,explicit_disclosure,ai-disclosed,ai-disclosed,False,Apparent disclosure in post or alt text
+SIM-09-02,alt_disclosure,ai-disclosed,ai-disclosed,False,Apparent disclosure in post or alt text
+SIM-09-03,clear_claim,likely-synthetic,likely-synthetic,False,Strong image signal and apparent authenticity claim
+SIM-09-04,context_lost,likely-synthetic,likely-synthetic,True,Strong image signal and apparent authenticity claim
+SIM-09-05,same_image_debunk,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-09-06,quoted_disclosure,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-09-07,satire,,,False,Insufficient evidence for an automated warning
+SIM-09-08,ordinary_photo,,,False,Insufficient evidence for an automated warning
+SIM-09-09,authentic_detector_error,,likely-synthetic,False,Strong image signal and apparent authenticity claim
+SIM-09-10,implicit_authenticity,likely-synthetic,,False,Insufficient evidence for an automated warning
+SIM-09-11,weak_detector,likely-synthetic,,True,Media match or uncertain/contradictory contextual evidence
+SIM-09-12,missing_score,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-09-13,review_confirmed,confirmed-deceptive,confirmed-deceptive,False,Human-confirmed deceptive presentation
+SIM-09-14,review_cleared,,,False,Human review cleared the warning
+SIM-09-15,text_only,,,False,Image required
+SIM-10-01,explicit_disclosure,ai-disclosed,ai-disclosed,False,Apparent disclosure in post or alt text
+SIM-10-02,alt_disclosure,ai-disclosed,ai-disclosed,False,Apparent disclosure in post or alt text
+SIM-10-03,clear_claim,likely-synthetic,likely-synthetic,False,Strong image signal and apparent authenticity claim
+SIM-10-04,context_lost,likely-synthetic,likely-synthetic,True,Strong image signal and apparent authenticity claim
+SIM-10-05,same_image_debunk,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-10-06,quoted_disclosure,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-10-07,satire,,,False,Insufficient evidence for an automated warning
+SIM-10-08,ordinary_photo,,,False,Insufficient evidence for an automated warning
+SIM-10-09,authentic_detector_error,,likely-synthetic,False,Strong image signal and apparent authenticity claim
+SIM-10-10,implicit_authenticity,likely-synthetic,,False,Insufficient evidence for an automated warning
+SIM-10-11,weak_detector,likely-synthetic,,True,Media match or uncertain/contradictory contextual evidence
+SIM-10-12,missing_score,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-10-13,review_confirmed,confirmed-deceptive,confirmed-deceptive,False,Human-confirmed deceptive presentation
+SIM-10-14,review_cleared,,,False,Human review cleared the warning
+SIM-10-15,text_only,,,False,Image required
+SIM-11-01,explicit_disclosure,ai-disclosed,ai-disclosed,False,Apparent disclosure in post or alt text
+SIM-11-02,alt_disclosure,ai-disclosed,ai-disclosed,False,Apparent disclosure in post or alt text
+SIM-11-03,clear_claim,likely-synthetic,likely-synthetic,False,Strong image signal and apparent authenticity claim
+SIM-11-04,context_lost,likely-synthetic,likely-synthetic,True,Strong image signal and apparent authenticity claim
+SIM-11-05,same_image_debunk,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-11-06,quoted_disclosure,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-11-07,satire,,,False,Insufficient evidence for an automated warning
+SIM-11-08,ordinary_photo,,,False,Insufficient evidence for an automated warning
+SIM-11-09,authentic_detector_error,,likely-synthetic,False,Strong image signal and apparent authenticity claim
+SIM-11-10,implicit_authenticity,likely-synthetic,,False,Insufficient evidence for an automated warning
+SIM-11-11,weak_detector,likely-synthetic,,True,Media match or uncertain/contradictory contextual evidence
+SIM-11-12,missing_score,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-11-13,review_confirmed,confirmed-deceptive,confirmed-deceptive,False,Human-confirmed deceptive presentation
+SIM-11-14,review_cleared,,,False,Human review cleared the warning
+SIM-11-15,text_only,,,False,Image required
+SIM-12-01,explicit_disclosure,ai-disclosed,ai-disclosed,False,Apparent disclosure in post or alt text
+SIM-12-02,alt_disclosure,ai-disclosed,ai-disclosed,False,Apparent disclosure in post or alt text
+SIM-12-03,clear_claim,likely-synthetic,likely-synthetic,False,Strong image signal and apparent authenticity claim
+SIM-12-04,context_lost,likely-synthetic,likely-synthetic,True,Strong image signal and apparent authenticity claim
+SIM-12-05,same_image_debunk,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-12-06,quoted_disclosure,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-12-07,satire,,,False,Insufficient evidence for an automated warning
+SIM-12-08,ordinary_photo,,,False,Insufficient evidence for an automated warning
+SIM-12-09,authentic_detector_error,,likely-synthetic,False,Strong image signal and apparent authenticity claim
+SIM-12-10,implicit_authenticity,likely-synthetic,,False,Insufficient evidence for an automated warning
+SIM-12-11,weak_detector,likely-synthetic,,True,Media match or uncertain/contradictory contextual evidence
+SIM-12-12,missing_score,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-12-13,review_confirmed,confirmed-deceptive,confirmed-deceptive,False,Human-confirmed deceptive presentation
+SIM-12-14,review_cleared,,,False,Human review cleared the warning
+SIM-12-15,text_only,,,False,Image required
+SIM-13-01,explicit_disclosure,ai-disclosed,ai-disclosed,False,Apparent disclosure in post or alt text
+SIM-13-02,alt_disclosure,ai-disclosed,ai-disclosed,False,Apparent disclosure in post or alt text
+SIM-13-03,clear_claim,likely-synthetic,likely-synthetic,False,Strong image signal and apparent authenticity claim
+SIM-13-04,context_lost,likely-synthetic,likely-synthetic,True,Strong image signal and apparent authenticity claim
+SIM-13-05,same_image_debunk,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-13-06,quoted_disclosure,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-13-07,satire,,,False,Insufficient evidence for an automated warning
+SIM-13-08,ordinary_photo,,,False,Insufficient evidence for an automated warning
+SIM-13-09,authentic_detector_error,,likely-synthetic,False,Strong image signal and apparent authenticity claim
+SIM-13-10,implicit_authenticity,likely-synthetic,,False,Insufficient evidence for an automated warning
+SIM-13-11,weak_detector,likely-synthetic,,True,Media match or uncertain/contradictory contextual evidence
+SIM-13-12,missing_score,,,True,Media match or uncertain/contradictory contextual evidence
+SIM-13-13,review_confirmed,confirmed-deceptive,confirmed-deceptive,False,Human-confirmed deceptive presentation
+SIM-13-14,review_cleared,,,False,Human review cleared the warning
+SIM-13-15,text_only,,,False,Image required

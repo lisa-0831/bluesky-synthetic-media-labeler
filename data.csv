@@ -1,0 +1,196 @@
+post_id,split,source_type,media_group,scenario,text,alt_text,quote_text,synthetic_score,known_image_match,has_image,review_verdict,expected_label
+SIM-01-01,dev,synthetic_fixture,01-explicit_disclosure,explicit_disclosure,AI-generated concept art for the Alderwick bridge reopening.,,,0.94,0,1,,ai-disclosed
+SIM-01-02,dev,synthetic_fixture,01-alt_disclosure,alt_disclosure,My illustration of the Alderwick bridge reopening.,Made with AI.,,0.88,0,1,,ai-disclosed
+SIM-01-03,dev,synthetic_fixture,01-clear_claim,clear_claim,Breaking: actual photo of the Alderwick bridge reopening.,,,0.93,0,1,,likely-synthetic
+SIM-01-04,dev,synthetic_fixture,01-shared-image,context_lost,Real photo of the Alderwick bridge reopening. Share before it disappears.,,,0.91,1,1,,likely-synthetic
+SIM-01-05,dev,synthetic_fixture,01-shared-image,same_image_debunk,Fact-check: this image of the Alderwick bridge reopening was fabricated.,,,0.91,1,1,,
+SIM-01-06,dev,synthetic_fixture,01-shared-image,quoted_disclosure,Look at this image of the Alderwick bridge reopening.,,AI-generated visualization of the Alderwick bridge reopening.,0.91,1,1,,
+SIM-01-07,dev,synthetic_fixture,01-satire,satire,Parody headline for the Alderwick bridge reopening.,,,0.96,0,1,,
+SIM-01-08,dev,synthetic_fixture,01-ordinary_photo,ordinary_photo,Actual photo of the Alderwick bridge reopening.,,,0.1,0,1,,
+SIM-01-09,dev,synthetic_fixture,01-authentic_detector_error,authentic_detector_error,Official photo from the Alderwick bridge reopening.,,,0.91,0,1,,
+SIM-01-10,dev,synthetic_fixture,01-implicit_authenticity,implicit_authenticity,Here's what was happening at the Alderwick bridge reopening. Pass it on.,,,0.92,0,1,,likely-synthetic
+SIM-01-11,dev,synthetic_fixture,01-weak_detector,weak_detector,Actual photo from the Alderwick bridge reopening.,,,0.58,0,1,,likely-synthetic
+SIM-01-12,dev,synthetic_fixture,01-missing_score,missing_score,Unedited photo from the Alderwick bridge reopening.,,,,0,1,,
+SIM-01-13,dev,synthetic_fixture,01-review_confirmed,review_confirmed,This is proof of the Alderwick bridge reopening.,,,0.89,1,1,deceptive,confirmed-deceptive
+SIM-01-14,dev,synthetic_fixture,01-review_cleared,review_cleared,Official photo from the Alderwick bridge reopening.,,,0.92,0,1,cleared,
+SIM-01-15,dev,synthetic_fixture,,text_only,Breaking: proof of the Alderwick bridge reopening.,,,,0,0,,
+SIM-02-01,dev,synthetic_fixture,02-explicit_disclosure,explicit_disclosure,AI-generated concept art for the Blue Fern museum move.,,,0.94,0,1,,ai-disclosed
+SIM-02-02,dev,synthetic_fixture,02-alt_disclosure,alt_disclosure,My illustration of the Blue Fern museum move.,Made with AI.,,0.88,0,1,,ai-disclosed
+SIM-02-03,dev,synthetic_fixture,02-clear_claim,clear_claim,Breaking: actual photo of the Blue Fern museum move.,,,0.93,0,1,,likely-synthetic
+SIM-02-04,dev,synthetic_fixture,02-shared-image,context_lost,Real photo of the Blue Fern museum move. Share before it disappears.,,,0.91,1,1,,likely-synthetic
+SIM-02-05,dev,synthetic_fixture,02-shared-image,same_image_debunk,Fact-check: this image of the Blue Fern museum move was fabricated.,,,0.91,1,1,,
+SIM-02-06,dev,synthetic_fixture,02-shared-image,quoted_disclosure,Look at this image of the Blue Fern museum move.,,AI-generated visualization of the Blue Fern museum move.,0.91,1,1,,
+SIM-02-07,dev,synthetic_fixture,02-satire,satire,Parody headline for the Blue Fern museum move.,,,0.96,0,1,,
+SIM-02-08,dev,synthetic_fixture,02-ordinary_photo,ordinary_photo,Actual photo of the Blue Fern museum move.,,,0.1,0,1,,
+SIM-02-09,dev,synthetic_fixture,02-authentic_detector_error,authentic_detector_error,Official photo from the Blue Fern museum move.,,,0.91,0,1,,
+SIM-02-10,dev,synthetic_fixture,02-implicit_authenticity,implicit_authenticity,Here's what was happening at the Blue Fern museum move. Pass it on.,,,0.92,0,1,,likely-synthetic
+SIM-02-11,dev,synthetic_fixture,02-weak_detector,weak_detector,Actual photo from the Blue Fern museum move.,,,0.58,0,1,,likely-synthetic
+SIM-02-12,dev,synthetic_fixture,02-missing_score,missing_score,Unedited photo from the Blue Fern museum move.,,,,0,1,,
+SIM-02-13,dev,synthetic_fixture,02-review_confirmed,review_confirmed,This is proof of the Blue Fern museum move.,,,0.89,1,1,deceptive,confirmed-deceptive
+SIM-02-14,dev,synthetic_fixture,02-review_cleared,review_cleared,Official photo from the Blue Fern museum move.,,,0.92,0,1,cleared,
+SIM-02-15,dev,synthetic_fixture,,text_only,Breaking: proof of the Blue Fern museum move.,,,,0,0,,
+SIM-03-01,dev,synthetic_fixture,03-explicit_disclosure,explicit_disclosure,AI-generated concept art for the Cedar Bay regatta.,,,0.94,0,1,,ai-disclosed
+SIM-03-02,dev,synthetic_fixture,03-alt_disclosure,alt_disclosure,My illustration of the Cedar Bay regatta.,Made with AI.,,0.88,0,1,,ai-disclosed
+SIM-03-03,dev,synthetic_fixture,03-clear_claim,clear_claim,Breaking: actual photo of the Cedar Bay regatta.,,,0.93,0,1,,likely-synthetic
+SIM-03-04,dev,synthetic_fixture,03-shared-image,context_lost,Real photo of the Cedar Bay regatta. Share before it disappears.,,,0.91,1,1,,likely-synthetic
+SIM-03-05,dev,synthetic_fixture,03-shared-image,same_image_debunk,Fact-check: this image of the Cedar Bay regatta was fabricated.,,,0.91,1,1,,
+SIM-03-06,dev,synthetic_fixture,03-shared-image,quoted_disclosure,Look at this image of the Cedar Bay regatta.,,AI-generated visualization of the Cedar Bay regatta.,0.91,1,1,,
+SIM-03-07,dev,synthetic_fixture,03-satire,satire,Parody headline for the Cedar Bay regatta.,,,0.96,0,1,,
+SIM-03-08,dev,synthetic_fixture,03-ordinary_photo,ordinary_photo,Actual photo of the Cedar Bay regatta.,,,0.1,0,1,,
+SIM-03-09,dev,synthetic_fixture,03-authentic_detector_error,authentic_detector_error,Official photo from the Cedar Bay regatta.,,,0.91,0,1,,
+SIM-03-10,dev,synthetic_fixture,03-implicit_authenticity,implicit_authenticity,Here's what was happening at the Cedar Bay regatta. Pass it on.,,,0.92,0,1,,likely-synthetic
+SIM-03-11,dev,synthetic_fixture,03-weak_detector,weak_detector,Actual photo from the Cedar Bay regatta.,,,0.58,0,1,,likely-synthetic
+SIM-03-12,dev,synthetic_fixture,03-missing_score,missing_score,Unedited photo from the Cedar Bay regatta.,,,,0,1,,
+SIM-03-13,dev,synthetic_fixture,03-review_confirmed,review_confirmed,This is proof of the Cedar Bay regatta.,,,0.89,1,1,deceptive,confirmed-deceptive
+SIM-03-14,dev,synthetic_fixture,03-review_cleared,review_cleared,Official photo from the Cedar Bay regatta.,,,0.92,0,1,cleared,
+SIM-03-15,dev,synthetic_fixture,,text_only,Breaking: proof of the Cedar Bay regatta.,,,,0,0,,
+SIM-04-01,test,synthetic_fixture,04-explicit_disclosure,explicit_disclosure,AI-generated concept art for the Driftwood station ceremony.,,,0.94,0,1,,ai-disclosed
+SIM-04-02,test,synthetic_fixture,04-alt_disclosure,alt_disclosure,My illustration of the Driftwood station ceremony.,Made with AI.,,0.88,0,1,,ai-disclosed
+SIM-04-03,test,synthetic_fixture,04-clear_claim,clear_claim,Breaking: actual photo of the Driftwood station ceremony.,,,0.93,0,1,,likely-synthetic
+SIM-04-04,test,synthetic_fixture,04-shared-image,context_lost,Real photo of the Driftwood station ceremony. Share before it disappears.,,,0.91,1,1,,likely-synthetic
+SIM-04-05,test,synthetic_fixture,04-shared-image,same_image_debunk,Fact-check: this image of the Driftwood station ceremony was fabricated.,,,0.91,1,1,,
+SIM-04-06,test,synthetic_fixture,04-shared-image,quoted_disclosure,Look at this image of the Driftwood station ceremony.,,AI-generated visualization of the Driftwood station ceremony.,0.91,1,1,,
+SIM-04-07,test,synthetic_fixture,04-satire,satire,Parody headline for the Driftwood station ceremony.,,,0.96,0,1,,
+SIM-04-08,test,synthetic_fixture,04-ordinary_photo,ordinary_photo,Actual photo of the Driftwood station ceremony.,,,0.1,0,1,,
+SIM-04-09,test,synthetic_fixture,04-authentic_detector_error,authentic_detector_error,Official photo from the Driftwood station ceremony.,,,0.91,0,1,,
+SIM-04-10,test,synthetic_fixture,04-implicit_authenticity,implicit_authenticity,Here's what was happening at the Driftwood station ceremony. Pass it on.,,,0.92,0,1,,likely-synthetic
+SIM-04-11,test,synthetic_fixture,04-weak_detector,weak_detector,Actual photo from the Driftwood station ceremony.,,,0.58,0,1,,likely-synthetic
+SIM-04-12,test,synthetic_fixture,04-missing_score,missing_score,Unedited photo from the Driftwood station ceremony.,,,,0,1,,
+SIM-04-13,test,synthetic_fixture,04-review_confirmed,review_confirmed,This is proof of the Driftwood station ceremony.,,,0.89,1,1,deceptive,confirmed-deceptive
+SIM-04-14,test,synthetic_fixture,04-review_cleared,review_cleared,Official photo from the Driftwood station ceremony.,,,0.92,0,1,cleared,
+SIM-04-15,test,synthetic_fixture,,text_only,Breaking: proof of the Driftwood station ceremony.,,,,0,0,,
+SIM-05-01,test,synthetic_fixture,05-explicit_disclosure,explicit_disclosure,AI-generated concept art for the Elm Harbor night market.,,,0.94,0,1,,ai-disclosed
+SIM-05-02,test,synthetic_fixture,05-alt_disclosure,alt_disclosure,My illustration of the Elm Harbor night market.,Made with AI.,,0.88,0,1,,ai-disclosed
+SIM-05-03,test,synthetic_fixture,05-clear_claim,clear_claim,Breaking: actual photo of the Elm Harbor night market.,,,0.93,0,1,,likely-synthetic
+SIM-05-04,test,synthetic_fixture,05-shared-image,context_lost,Real photo of the Elm Harbor night market. Share before it disappears.,,,0.91,1,1,,likely-synthetic
+SIM-05-05,test,synthetic_fixture,05-shared-image,same_image_debunk,Fact-check: this image of the Elm Harbor night market was fabricated.,,,0.91,1,1,,
+SIM-05-06,test,synthetic_fixture,05-shared-image,quoted_disclosure,Look at this image of the Elm Harbor night market.,,AI-generated visualization of the Elm Harbor night market.,0.91,1,1,,
+SIM-05-07,test,synthetic_fixture,05-satire,satire,Parody headline for the Elm Harbor night market.,,,0.96,0,1,,
+SIM-05-08,test,synthetic_fixture,05-ordinary_photo,ordinary_photo,Actual photo of the Elm Harbor night market.,,,0.1,0,1,,
+SIM-05-09,test,synthetic_fixture,05-authentic_detector_error,authentic_detector_error,Official photo from the Elm Harbor night market.,,,0.91,0,1,,
+SIM-05-10,test,synthetic_fixture,05-implicit_authenticity,implicit_authenticity,Here's what was happening at the Elm Harbor night market. Pass it on.,,,0.92,0,1,,likely-synthetic
+SIM-05-11,test,synthetic_fixture,05-weak_detector,weak_detector,Actual photo from the Elm Harbor night market.,,,0.58,0,1,,likely-synthetic
+SIM-05-12,test,synthetic_fixture,05-missing_score,missing_score,Unedited photo from the Elm Harbor night market.,,,,0,1,,
+SIM-05-13,test,synthetic_fixture,05-review_confirmed,review_confirmed,This is proof of the Elm Harbor night market.,,,0.89,1,1,deceptive,confirmed-deceptive
+SIM-05-14,test,synthetic_fixture,05-review_cleared,review_cleared,Official photo from the Elm Harbor night market.,,,0.92,0,1,cleared,
+SIM-05-15,test,synthetic_fixture,,text_only,Breaking: proof of the Elm Harbor night market.,,,,0,0,,
+SIM-06-01,test,synthetic_fixture,06-explicit_disclosure,explicit_disclosure,AI-generated concept art for the Flint Park launch.,,,0.94,0,1,,ai-disclosed
+SIM-06-02,test,synthetic_fixture,06-alt_disclosure,alt_disclosure,My illustration of the Flint Park launch.,Made with AI.,,0.88,0,1,,ai-disclosed
+SIM-06-03,test,synthetic_fixture,06-clear_claim,clear_claim,Breaking: actual photo of the Flint Park launch.,,,0.93,0,1,,likely-synthetic
+SIM-06-04,test,synthetic_fixture,06-shared-image,context_lost,Real photo of the Flint Park launch. Share before it disappears.,,,0.91,1,1,,likely-synthetic
+SIM-06-05,test,synthetic_fixture,06-shared-image,same_image_debunk,Fact-check: this image of the Flint Park launch was fabricated.,,,0.91,1,1,,
+SIM-06-06,test,synthetic_fixture,06-shared-image,quoted_disclosure,Look at this image of the Flint Park launch.,,AI-generated visualization of the Flint Park launch.,0.91,1,1,,
+SIM-06-07,test,synthetic_fixture,06-satire,satire,Parody headline for the Flint Park launch.,,,0.96,0,1,,
+SIM-06-08,test,synthetic_fixture,06-ordinary_photo,ordinary_photo,Actual photo of the Flint Park launch.,,,0.1,0,1,,
+SIM-06-09,test,synthetic_fixture,06-authentic_detector_error,authentic_detector_error,Official photo from the Flint Park launch.,,,0.91,0,1,,
+SIM-06-10,test,synthetic_fixture,06-implicit_authenticity,implicit_authenticity,Here's what was happening at the Flint Park launch. Pass it on.,,,0.92,0,1,,likely-synthetic
+SIM-06-11,test,synthetic_fixture,06-weak_detector,weak_detector,Actual photo from the Flint Park launch.,,,0.58,0,1,,likely-synthetic
+SIM-06-12,test,synthetic_fixture,06-missing_score,missing_score,Unedited photo from the Flint Park launch.,,,,0,1,,
+SIM-06-13,test,synthetic_fixture,06-review_confirmed,review_confirmed,This is proof of the Flint Park launch.,,,0.89,1,1,deceptive,confirmed-deceptive
+SIM-06-14,test,synthetic_fixture,06-review_cleared,review_cleared,Official photo from the Flint Park launch.,,,0.92,0,1,cleared,
+SIM-06-15,test,synthetic_fixture,,text_only,Breaking: proof of the Flint Park launch.,,,,0,0,,
+SIM-07-01,test,synthetic_fixture,07-explicit_disclosure,explicit_disclosure,AI-generated concept art for the Glassfield library opening.,,,0.94,0,1,,ai-disclosed
+SIM-07-02,test,synthetic_fixture,07-alt_disclosure,alt_disclosure,My illustration of the Glassfield library opening.,Made with AI.,,0.88,0,1,,ai-disclosed
+SIM-07-03,test,synthetic_fixture,07-clear_claim,clear_claim,Breaking: actual photo of the Glassfield library opening.,,,0.93,0,1,,likely-synthetic
+SIM-07-04,test,synthetic_fixture,07-shared-image,context_lost,Real photo of the Glassfield library opening. Share before it disappears.,,,0.91,1,1,,likely-synthetic
+SIM-07-05,test,synthetic_fixture,07-shared-image,same_image_debunk,Fact-check: this image of the Glassfield library opening was fabricated.,,,0.91,1,1,,
+SIM-07-06,test,synthetic_fixture,07-shared-image,quoted_disclosure,Look at this image of the Glassfield library opening.,,AI-generated visualization of the Glassfield library opening.,0.91,1,1,,
+SIM-07-07,test,synthetic_fixture,07-satire,satire,Parody headline for the Glassfield library opening.,,,0.96,0,1,,
+SIM-07-08,test,synthetic_fixture,07-ordinary_photo,ordinary_photo,Actual photo of the Glassfield library opening.,,,0.1,0,1,,
+SIM-07-09,test,synthetic_fixture,07-authentic_detector_error,authentic_detector_error,Official photo from the Glassfield library opening.,,,0.91,0,1,,
+SIM-07-10,test,synthetic_fixture,07-implicit_authenticity,implicit_authenticity,Here's what was happening at the Glassfield library opening. Pass it on.,,,0.92,0,1,,likely-synthetic
+SIM-07-11,test,synthetic_fixture,07-weak_detector,weak_detector,Actual photo from the Glassfield library opening.,,,0.58,0,1,,likely-synthetic
+SIM-07-12,test,synthetic_fixture,07-missing_score,missing_score,Unedited photo from the Glassfield library opening.,,,,0,1,,
+SIM-07-13,test,synthetic_fixture,07-review_confirmed,review_confirmed,This is proof of the Glassfield library opening.,,,0.89,1,1,deceptive,confirmed-deceptive
+SIM-07-14,test,synthetic_fixture,07-review_cleared,review_cleared,Official photo from the Glassfield library opening.,,,0.92,0,1,cleared,
+SIM-07-15,test,synthetic_fixture,,text_only,Breaking: proof of the Glassfield library opening.,,,,0,0,,
+SIM-08-01,test,synthetic_fixture,08-explicit_disclosure,explicit_disclosure,AI-generated concept art for the High Moss lantern fair.,,,0.94,0,1,,ai-disclosed
+SIM-08-02,test,synthetic_fixture,08-alt_disclosure,alt_disclosure,My illustration of the High Moss lantern fair.,Made with AI.,,0.88,0,1,,ai-disclosed
+SIM-08-03,test,synthetic_fixture,08-clear_claim,clear_claim,Breaking: actual photo of the High Moss lantern fair.,,,0.93,0,1,,likely-synthetic
+SIM-08-04,test,synthetic_fixture,08-shared-image,context_lost,Real photo of the High Moss lantern fair. Share before it disappears.,,,0.91,1,1,,likely-synthetic
+SIM-08-05,test,synthetic_fixture,08-shared-image,same_image_debunk,Fact-check: this image of the High Moss lantern fair was fabricated.,,,0.91,1,1,,
+SIM-08-06,test,synthetic_fixture,08-shared-image,quoted_disclosure,Look at this image of the High Moss lantern fair.,,AI-generated visualization of the High Moss lantern fair.,0.91,1,1,,
+SIM-08-07,test,synthetic_fixture,08-satire,satire,Parody headline for the High Moss lantern fair.,,,0.96,0,1,,
+SIM-08-08,test,synthetic_fixture,08-ordinary_photo,ordinary_photo,Actual photo of the High Moss lantern fair.,,,0.1,0,1,,
+SIM-08-09,test,synthetic_fixture,08-authentic_detector_error,authentic_detector_error,Official photo from the High Moss lantern fair.,,,0.91,0,1,,
+SIM-08-10,test,synthetic_fixture,08-implicit_authenticity,implicit_authenticity,Here's what was happening at the High Moss lantern fair. Pass it on.,,,0.92,0,1,,likely-synthetic
+SIM-08-11,test,synthetic_fixture,08-weak_detector,weak_detector,Actual photo from the High Moss lantern fair.,,,0.58,0,1,,likely-synthetic
+SIM-08-12,test,synthetic_fixture,08-missing_score,missing_score,Unedited photo from the High Moss lantern fair.,,,,0,1,,
+SIM-08-13,test,synthetic_fixture,08-review_confirmed,review_confirmed,This is proof of the High Moss lantern fair.,,,0.89,1,1,deceptive,confirmed-deceptive
+SIM-08-14,test,synthetic_fixture,08-review_cleared,review_cleared,Official photo from the High Moss lantern fair.,,,0.92,0,1,cleared,
+SIM-08-15,test,synthetic_fixture,,text_only,Breaking: proof of the High Moss lantern fair.,,,,0,0,,
+SIM-09-01,test,synthetic_fixture,09-explicit_disclosure,explicit_disclosure,AI-generated concept art for the Inkstone parade.,,,0.94,0,1,,ai-disclosed
+SIM-09-02,test,synthetic_fixture,09-alt_disclosure,alt_disclosure,My illustration of the Inkstone parade.,Made with AI.,,0.88,0,1,,ai-disclosed
+SIM-09-03,test,synthetic_fixture,09-clear_claim,clear_claim,Breaking: actual photo of the Inkstone parade.,,,0.93,0,1,,likely-synthetic
+SIM-09-04,test,synthetic_fixture,09-shared-image,context_lost,Real photo of the Inkstone parade. Share before it disappears.,,,0.91,1,1,,likely-synthetic
+SIM-09-05,test,synthetic_fixture,09-shared-image,same_image_debunk,Fact-check: this image of the Inkstone parade was fabricated.,,,0.91,1,1,,
+SIM-09-06,test,synthetic_fixture,09-shared-image,quoted_disclosure,Look at this image of the Inkstone parade.,,AI-generated visualization of the Inkstone parade.,0.91,1,1,,
+SIM-09-07,test,synthetic_fixture,09-satire,satire,Parody headline for the Inkstone parade.,,,0.96,0,1,,
+SIM-09-08,test,synthetic_fixture,09-ordinary_photo,ordinary_photo,Actual photo of the Inkstone parade.,,,0.1,0,1,,
+SIM-09-09,test,synthetic_fixture,09-authentic_detector_error,authentic_detector_error,Official photo from the Inkstone parade.,,,0.91,0,1,,
+SIM-09-10,test,synthetic_fixture,09-implicit_authenticity,implicit_authenticity,Here's what was happening at the Inkstone parade. Pass it on.,,,0.92,0,1,,likely-synthetic
+SIM-09-11,test,synthetic_fixture,09-weak_detector,weak_detector,Actual photo from the Inkstone parade.,,,0.58,0,1,,likely-synthetic
+SIM-09-12,test,synthetic_fixture,09-missing_score,missing_score,Unedited photo from the Inkstone parade.,,,,0,1,,
+SIM-09-13,test,synthetic_fixture,09-review_confirmed,review_confirmed,This is proof of the Inkstone parade.,,,0.89,1,1,deceptive,confirmed-deceptive
+SIM-09-14,test,synthetic_fixture,09-review_cleared,review_cleared,Official photo from the Inkstone parade.,,,0.92,0,1,cleared,
+SIM-09-15,test,synthetic_fixture,,text_only,Breaking: proof of the Inkstone parade.,,,,0,0,,
+SIM-10-01,test,synthetic_fixture,10-explicit_disclosure,explicit_disclosure,AI-generated concept art for the Juniper Wharf festival.,,,0.94,0,1,,ai-disclosed
+SIM-10-02,test,synthetic_fixture,10-alt_disclosure,alt_disclosure,My illustration of the Juniper Wharf festival.,Made with AI.,,0.88,0,1,,ai-disclosed
+SIM-10-03,test,synthetic_fixture,10-clear_claim,clear_claim,Breaking: actual photo of the Juniper Wharf festival.,,,0.93,0,1,,likely-synthetic
+SIM-10-04,test,synthetic_fixture,10-shared-image,context_lost,Real photo of the Juniper Wharf festival. Share before it disappears.,,,0.91,1,1,,likely-synthetic
+SIM-10-05,test,synthetic_fixture,10-shared-image,same_image_debunk,Fact-check: this image of the Juniper Wharf festival was fabricated.,,,0.91,1,1,,
+SIM-10-06,test,synthetic_fixture,10-shared-image,quoted_disclosure,Look at this image of the Juniper Wharf festival.,,AI-generated visualization of the Juniper Wharf festival.,0.91,1,1,,
+SIM-10-07,test,synthetic_fixture,10-satire,satire,Parody headline for the Juniper Wharf festival.,,,0.96,0,1,,
+SIM-10-08,test,synthetic_fixture,10-ordinary_photo,ordinary_photo,Actual photo of the Juniper Wharf festival.,,,0.1,0,1,,
+SIM-10-09,test,synthetic_fixture,10-authentic_detector_error,authentic_detector_error,Official photo from the Juniper Wharf festival.,,,0.91,0,1,,
+SIM-10-10,test,synthetic_fixture,10-implicit_authenticity,implicit_authenticity,Here's what was happening at the Juniper Wharf festival. Pass it on.,,,0.92,0,1,,likely-synthetic
+SIM-10-11,test,synthetic_fixture,10-weak_detector,weak_detector,Actual photo from the Juniper Wharf festival.,,,0.58,0,1,,likely-synthetic
+SIM-10-12,test,synthetic_fixture,10-missing_score,missing_score,Unedited photo from the Juniper Wharf festival.,,,,0,1,,
+SIM-10-13,test,synthetic_fixture,10-review_confirmed,review_confirmed,This is proof of the Juniper Wharf festival.,,,0.89,1,1,deceptive,confirmed-deceptive
+SIM-10-14,test,synthetic_fixture,10-review_cleared,review_cleared,Official photo from the Juniper Wharf festival.,,,0.92,0,1,cleared,
+SIM-10-15,test,synthetic_fixture,,text_only,Breaking: proof of the Juniper Wharf festival.,,,,0,0,,
+SIM-11-01,test,synthetic_fixture,11-explicit_disclosure,explicit_disclosure,AI-generated concept art for the Kestrel Dome exhibit.,,,0.94,0,1,,ai-disclosed
+SIM-11-02,test,synthetic_fixture,11-alt_disclosure,alt_disclosure,My illustration of the Kestrel Dome exhibit.,Made with AI.,,0.88,0,1,,ai-disclosed
+SIM-11-03,test,synthetic_fixture,11-clear_claim,clear_claim,Breaking: actual photo of the Kestrel Dome exhibit.,,,0.93,0,1,,likely-synthetic
+SIM-11-04,test,synthetic_fixture,11-shared-image,context_lost,Real photo of the Kestrel Dome exhibit. Share before it disappears.,,,0.91,1,1,,likely-synthetic
+SIM-11-05,test,synthetic_fixture,11-shared-image,same_image_debunk,Fact-check: this image of the Kestrel Dome exhibit was fabricated.,,,0.91,1,1,,
+SIM-11-06,test,synthetic_fixture,11-shared-image,quoted_disclosure,Look at this image of the Kestrel Dome exhibit.,,AI-generated visualization of the Kestrel Dome exhibit.,0.91,1,1,,
+SIM-11-07,test,synthetic_fixture,11-satire,satire,Parody headline for the Kestrel Dome exhibit.,,,0.96,0,1,,
+SIM-11-08,test,synthetic_fixture,11-ordinary_photo,ordinary_photo,Actual photo of the Kestrel Dome exhibit.,,,0.1,0,1,,
+SIM-11-09,test,synthetic_fixture,11-authentic_detector_error,authentic_detector_error,Official photo from the Kestrel Dome exhibit.,,,0.91,0,1,,
+SIM-11-10,test,synthetic_fixture,11-implicit_authenticity,implicit_authenticity,Here's what was happening at the Kestrel Dome exhibit. Pass it on.,,,0.92,0,1,,likely-synthetic
+SIM-11-11,test,synthetic_fixture,11-weak_detector,weak_detector,Actual photo from the Kestrel Dome exhibit.,,,0.58,0,1,,likely-synthetic
+SIM-11-12,test,synthetic_fixture,11-missing_score,missing_score,Unedited photo from the Kestrel Dome exhibit.,,,,0,1,,
+SIM-11-13,test,synthetic_fixture,11-review_confirmed,review_confirmed,This is proof of the Kestrel Dome exhibit.,,,0.89,1,1,deceptive,confirmed-deceptive
+SIM-11-14,test,synthetic_fixture,11-review_cleared,review_cleared,Official photo from the Kestrel Dome exhibit.,,,0.92,0,1,cleared,
+SIM-11-15,test,synthetic_fixture,,text_only,Breaking: proof of the Kestrel Dome exhibit.,,,,0,0,,
+SIM-12-01,test,synthetic_fixture,12-explicit_disclosure,explicit_disclosure,AI-generated concept art for the Larkspur track meet.,,,0.94,0,1,,ai-disclosed
+SIM-12-02,test,synthetic_fixture,12-alt_disclosure,alt_disclosure,My illustration of the Larkspur track meet.,Made with AI.,,0.88,0,1,,ai-disclosed
+SIM-12-03,test,synthetic_fixture,12-clear_claim,clear_claim,Breaking: actual photo of the Larkspur track meet.,,,0.93,0,1,,likely-synthetic
+SIM-12-04,test,synthetic_fixture,12-shared-image,context_lost,Real photo of the Larkspur track meet. Share before it disappears.,,,0.91,1,1,,likely-synthetic
+SIM-12-05,test,synthetic_fixture,12-shared-image,same_image_debunk,Fact-check: this image of the Larkspur track meet was fabricated.,,,0.91,1,1,,
+SIM-12-06,test,synthetic_fixture,12-shared-image,quoted_disclosure,Look at this image of the Larkspur track meet.,,AI-generated visualization of the Larkspur track meet.,0.91,1,1,,
+SIM-12-07,test,synthetic_fixture,12-satire,satire,Parody headline for the Larkspur track meet.,,,0.96,0,1,,
+SIM-12-08,test,synthetic_fixture,12-ordinary_photo,ordinary_photo,Actual photo of the Larkspur track meet.,,,0.1,0,1,,
+SIM-12-09,test,synthetic_fixture,12-authentic_detector_error,authentic_detector_error,Official photo from the Larkspur track meet.,,,0.91,0,1,,
+SIM-12-10,test,synthetic_fixture,12-implicit_authenticity,implicit_authenticity,Here's what was happening at the Larkspur track meet. Pass it on.,,,0.92,0,1,,likely-synthetic
+SIM-12-11,test,synthetic_fixture,12-weak_detector,weak_detector,Actual photo from the Larkspur track meet.,,,0.58,0,1,,likely-synthetic
+SIM-12-12,test,synthetic_fixture,12-missing_score,missing_score,Unedited photo from the Larkspur track meet.,,,,0,1,,
+SIM-12-13,test,synthetic_fixture,12-review_confirmed,review_confirmed,This is proof of the Larkspur track meet.,,,0.89,1,1,deceptive,confirmed-deceptive
+SIM-12-14,test,synthetic_fixture,12-review_cleared,review_cleared,Official photo from the Larkspur track meet.,,,0.92,0,1,cleared,
+SIM-12-15,test,synthetic_fixture,,text_only,Breaking: proof of the Larkspur track meet.,,,,0,0,,
+SIM-13-01,test,synthetic_fixture,13-explicit_disclosure,explicit_disclosure,AI-generated concept art for the Moonridge ferry trial.,,,0.94,0,1,,ai-disclosed
+SIM-13-02,test,synthetic_fixture,13-alt_disclosure,alt_disclosure,My illustration of the Moonridge ferry trial.,Made with AI.,,0.88,0,1,,ai-disclosed
+SIM-13-03,test,synthetic_fixture,13-clear_claim,clear_claim,Breaking: actual photo of the Moonridge ferry trial.,,,0.93,0,1,,likely-synthetic
+SIM-13-04,test,synthetic_fixture,13-shared-image,context_lost,Real photo of the Moonridge ferry trial. Share before it disappears.,,,0.91,1,1,,likely-synthetic
+SIM-13-05,test,synthetic_fixture,13-shared-image,same_image_debunk,Fact-check: this image of the Moonridge ferry trial was fabricated.,,,0.91,1,1,,
+SIM-13-06,test,synthetic_fixture,13-shared-image,quoted_disclosure,Look at this image of the Moonridge ferry trial.,,AI-generated visualization of the Moonridge ferry trial.,0.91,1,1,,
+SIM-13-07,test,synthetic_fixture,13-satire,satire,Parody headline for the Moonridge ferry trial.,,,0.96,0,1,,
+SIM-13-08,test,synthetic_fixture,13-ordinary_photo,ordinary_photo,Actual photo of the Moonridge ferry trial.,,,0.1,0,1,,
+SIM-13-09,test,synthetic_fixture,13-authentic_detector_error,authentic_detector_error,Official photo from the Moonridge ferry trial.,,,0.91,0,1,,
+SIM-13-10,test,synthetic_fixture,13-implicit_authenticity,implicit_authenticity,Here's what was happening at the Moonridge ferry trial. Pass it on.,,,0.92,0,1,,likely-synthetic
+SIM-13-11,test,synthetic_fixture,13-weak_detector,weak_detector,Actual photo from the Moonridge ferry trial.,,,0.58,0,1,,likely-synthetic
+SIM-13-12,test,synthetic_fixture,13-missing_score,missing_score,Unedited photo from the Moonridge ferry trial.,,,,0,1,,
+SIM-13-13,test,synthetic_fixture,13-review_confirmed,review_confirmed,This is proof of the Moonridge ferry trial.,,,0.89,1,1,deceptive,confirmed-deceptive
+SIM-13-14,test,synthetic_fixture,13-review_cleared,review_cleared,Official photo from the Moonridge ferry trial.,,,0.92,0,1,cleared,
+SIM-13-15,test,synthetic_fixture,,text_only,Breaking: proof of the Moonridge ferry trial.,,,,0,0,,

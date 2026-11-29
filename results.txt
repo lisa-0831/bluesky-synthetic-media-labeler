@@ -1,0 +1,24 @@
+baseline | n=150 threshold=0.80 exact-label accuracy=40.0%
+  ai-disclosed: TP=0 FP=0 FN=20 TN=130  accuracy=86.7% precision=n/a recall=0.0%
+  likely-synthetic: TP=30 FP=80 FN=10 TN=30  accuracy=40.0% precision=27.3% recall=75.0%
+  confirmed-deceptive: TP=0 FP=0 FN=10 TN=140  accuracy=93.3% precision=n/a recall=0.0%
+  review queue=0/150 | median decision=0.3 µs
+  peak traced allocations=54.9 KiB | network requests=0
+   10  alt_disclosure: ai-disclosed -> likely-synthetic
+   10  authentic_detector_error: (none) -> likely-synthetic
+   10  explicit_disclosure: ai-disclosed -> likely-synthetic
+   10  quoted_disclosure: (none) -> likely-synthetic
+   10  review_cleared: (none) -> likely-synthetic
+   10  review_confirmed: confirmed-deceptive -> likely-synthetic
+   10  same_image_debunk: (none) -> likely-synthetic
+   10  satire: (none) -> likely-synthetic
+   10  weak_detector: likely-synthetic -> (none)
+context | n=150 threshold=0.80 exact-label accuracy=80.0%
+  ai-disclosed: TP=20 FP=0 FN=0 TN=130  accuracy=100.0% precision=100.0% recall=100.0%
+  likely-synthetic: TP=20 FP=10 FN=20 TN=100  accuracy=80.0% precision=66.7% recall=50.0%
+  confirmed-deceptive: TP=10 FP=0 FN=0 TN=140  accuracy=100.0% precision=100.0% recall=100.0%
+  review queue=50/150 | median decision=3.0 µs
+  peak traced allocations=59.2 KiB | network requests=0
+   10  authentic_detector_error: (none) -> likely-synthetic
+   10  implicit_authenticity: likely-synthetic -> (none)
+   10  weak_detector: likely-synthetic -> (none)
