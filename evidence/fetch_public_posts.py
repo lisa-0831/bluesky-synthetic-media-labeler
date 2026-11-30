@@ -100,10 +100,21 @@ def collect(row):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, default=HERE/'local_capture'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'))
+    parser.add_argument('--candidates', type=Path, nargs='+',
+                        default=[HERE/'real_evidence_candidates.csv', HERE/'new_candidates.csv'],
+                        help='candidate CSVs with case_id and post_url (missing files are skipped)')
     args = parser.parse_args()
+    rows, seen = [], set()
+    for path in args.candidates:
+        if not path.exists():
+            continue
+        with path.open(encoding='utf-8', newline='') as f:
+            for row in csv.DictReader(f):
+                if row['case_id'] in seen:
+                    raise SystemExit(f"Duplicate case_id {row['case_id']} in {path}")
+                seen.add(row['case_id'])
+                rows.append(row)
     args.out.mkdir(parents=True, exist_ok=False)
-    with (HERE/'real_evidence_candidates.csv').open(encoding='utf-8', newline='') as f:
-        rows = list(csv.DictReader(f))
     results = [collect(r) for r in rows]
     with (args.out/'post_snapshots.csv').open('w', encoding='utf-8', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=FIELDS)

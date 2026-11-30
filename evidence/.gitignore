@@ -1,2 +1,8 @@
 local_capture/
 __pycache__/
+media_cache/
+reference_images/*
+!reference_images/README.md
+control_images/*
+!control_images/README.md
+control_images_demo/
