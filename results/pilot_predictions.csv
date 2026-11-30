@@ -1,0 +1,7 @@
+post_id,scenario,expected_label,predicted_label,review_required,reason
+R01,misleading_candidate,likely-synthetic,,False,Insufficient evidence for an automated warning
+R02,debunk,,ai-disclosed,False,Apparent disclosure in post or alt text
+R03,debunk,,ai-disclosed,False,Apparent disclosure in post or alt text
+R06,debunk_documents,,ai-disclosed,False,Apparent disclosure in post or alt text
+R07,cross_platform_context_shift,likely-synthetic,,False,Insufficient evidence for an automated warning
+R08,ambiguous_authenticity,likely-synthetic,,False,Insufficient evidence for an automated warning

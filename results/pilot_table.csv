@@ -1,0 +1,9 @@
+case_id,scope,reference_label,images,detector_score,hash_signal,labeler_decision,review_required,agrees,reason,fetch_ms,detect_ms,network_requests
+R01,in_scope,likely-synthetic,1,,not checked (no reference images),none,False,no,Insufficient evidence for an automated warning,298.2,0.0,1
+R02,in_scope,none,2,,not checked (no reference images),ai-disclosed,False,no,Apparent disclosure in post or alt text,1572.5,0.0,2
+R03,in_scope,none,1,,not checked (no reference images),ai-disclosed,False,no,Apparent disclosure in post or alt text,1101.3,0.0,1
+R04,out_of_scope,none,0,,,excluded: scope=out_of_scope,,,,0.0,0.0,0
+R05,out_of_scope,none,0,,,excluded: scope=out_of_scope,,,,0.0,0.0,0
+R06,in_scope,none,1,,not checked (no reference images),ai-disclosed,False,no,Apparent disclosure in post or alt text,898.6,0.0,1
+R07,in_scope,likely-synthetic,1,,not checked (no reference images),none,False,no,Insufficient evidence for an automated warning,112.2,0.0,1
+R08,in_scope,likely-synthetic,1,,not checked (no reference images),none,False,no,Insufficient evidence for an automated warning,948.7,0.0,1
