@@ -1,0 +1,9 @@
+case_id,split,scope_decision,reference_label,review_verdict,adjudication_note
+R01,test,in_scope,likely-synthetic,,Warning label agreed; use Sahithya’s no-additional-review decision.
+R02,test,in_scope,none,,Explicit debunking of the footballer image.
+R03,test,in_scope,none,,Explicit debunking of the circulating image.
+R04,test,out_of_scope,none,,External link without a direct image.
+R05,test,out_of_scope,none,,Quote-post without a direct image.
+R06,test,in_scope,none,,Journalistic context; exact attachment provenance uncertain.
+R07,test,in_scope,likely-synthetic,,Warning label agreed; retain manual review for parody context.
+R08,test,in_scope,likely-synthetic,,Use Sahithya’s warning label; retain manual review for ambiguous framing.
