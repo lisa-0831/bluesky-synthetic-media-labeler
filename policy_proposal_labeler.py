@@ -10,7 +10,10 @@ from time import perf_counter_ns
 import tracemalloc
 
 
-DISCLOSURE = re.compile(r"\b(?:ai[- ]generated|made with ai|synthetic image|#aiart)\b", re.I)
+# Hashtags sit outside the leading \b: "\b#" can never match after a space.
+DISCLOSURE = re.compile(
+    r"(?:\b(?:ai[- ]generated|made with ai|synthetic image)\b|(?<!\w)#ai(?:art|generated)\b)", re.I
+)
 CONTEXT = re.compile(r"\b(?:satire|parody|debunk(?:ed|ing)?|fact[- ]check|for illustration)\b", re.I)
 AUTHENTICITY = re.compile(
     r"\b(?:breaking|actual photo|real photo|unedited|official photo|proof|never altered)\b", re.I
@@ -80,7 +83,31 @@ def binary_metrics(results, label):
     )
 
 
-def run(posts, mode, threshold):
+def signal_costs(path, post_ids):
+    """Per-post cost of the image-signal stage, read from evidence/compute_signals.py output."""
+    wanted = set(post_ids)
+    with Path(path).open(encoding="utf-8-sig", newline="") as source:
+        rows = [r for r in csv.DictReader(source) if r["case_id"] in wanted]
+    if not rows:
+        return f"  image-signal stage: no rows in {path} for these posts"
+
+    def stat(field):
+        values = sorted(float(r[field] or 0) for r in rows)
+        p95 = values[min(len(values) - 1, round(0.95 * (len(values) - 1)))]
+        return f"median={median(values):.1f} p95={p95:.1f}"
+
+    requests = sum(int(r["network_requests"] or 0) for r in rows)
+    cache = sum(int(r["cache_hits"] or 0) for r in rows)
+    kib = sum(int(r["bytes_downloaded"] or 0) for r in rows) / 1024
+    detectors = sorted({r["detector_name"] for r in rows if r["detector_name"]})
+    return (
+        f"  image-signal stage ({len(rows)} posts, detector={', '.join(detectors) or 'n/a'}):\n"
+        f"    ms per post fetch {stat('fetch_ms')} | hash {stat('hash_ms')} | detect {stat('detect_ms')}\n"
+        f"    network requests={requests} ({requests / len(rows):.2f}/post) cache hits={cache} downloaded={kib:.0f} KiB"
+    )
+
+
+def run(posts, mode, threshold, signals=None):
     results = []
     timings = []
     tracemalloc.start()
@@ -101,7 +128,9 @@ def run(posts, mode, threshold):
     for label in LABELS:
         print(f"  {label}: {binary_metrics(results, label)}")
     print(f"  review queue={queued}/{len(posts)} | median decision={median(timings)/1000:.1f} µs")
-    print(f"  peak traced allocations={peak/1024:.1f} KiB | network requests=0")
+    print(f"  peak traced allocations={peak/1024:.1f} KiB | rule-stage network requests=0")
+    if signals:
+        print(signal_costs(signals, [post["post_id"] for post in posts]))
     errors = Counter(
         (row["scenario"], row["expected_label"] or "(none)", row["predicted_label"] or "(none)")
         for row in results if row["expected_label"] != row["predicted_label"]
@@ -118,6 +147,8 @@ def main():
     parser.add_argument("--mode", choices=("baseline", "context", "both"), default="both")
     parser.add_argument("--threshold", type=float, default=0.8)
     parser.add_argument("--predictions", type=Path, help="Write per-post decisions for the last mode")
+    parser.add_argument("--signals", type=Path,
+                        help="evidence/signals/signals.csv, to report image-signal stage costs")
     args = parser.parse_args()
     if not 0 <= args.threshold <= 1:
         parser.error("--threshold must be in [0, 1]")
@@ -129,7 +160,7 @@ def main():
         parser.error(f"No rows for split {args.split}")
     modes = ("baseline", "context") if args.mode == "both" else (args.mode,)
     for mode in modes:
-        results = run(posts, mode, args.threshold)
+        results = run(posts, mode, args.threshold, args.signals)
     if args.predictions:
         with args.predictions.open("w", encoding="utf-8", newline="") as target:
             writer = csv.DictWriter(target, fieldnames=list(results[0]))

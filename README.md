@@ -6,7 +6,7 @@ This local prototype targets deceptive synthetic imagery presented as authentic 
 
 ## Run the demo
 
-Requires Python 3.9 or later and uses the standard library. Run from this folder.
+Requires Python 3.9 or later. The synthetic demo uses the standard library; the real-image pipeline also needs `Pillow` and `ImageHash`. Run from this folder.
 
 ```sh
 python3 -m unittest -v
@@ -26,6 +26,18 @@ The last command runs the image-signal baseline and contextual labeler on the te
 | `results.txt` | Example evaluation output with counts and local performance measurements |
 | `predictions.csv` | Per-post contextual decisions and review flags for error analysis |
 | `ANNOTATION_AND_HANDOFF.md` | Annotation rubric, limitations and next steps |
+| `RUN_REAL_DATA.md` | Step-by-step commands for the real-post pipeline |
+| `evidence/compute_signals.py` | Real image signals: reference hashes, threshold calibration, download + pHash + detector, export to `real_data.csv` |
+| `evidence/test_compute_signals.py` | 20 offline tests (mocked downloads, cache, aggregation, exclusions, calibration, hashtag fix) |
+| `evidence/export_demo_photos.py` | Exports scikit-image's bundled photos for the calibration method check |
+| `evidence/reference_fakes.csv` | 23 fact-checker-confirmed AI images: source, detection basis, Bluesky search terms |
+| `evidence/new_candidates.csv`, `evidence/COLLECTION_PLAN.md` | 3 seed posts and the plan to reach about 150 real posts |
+| `run_pilot.sh` | One command for the demo: tests, synthetic run, real-post pilot, case table |
+| `results/` | Pilot finding, calibration method check, synthetic rerun (see `results/RESULTS.md`) |
+
+## Real image signals
+
+The synthetic fixtures above supply `synthetic_score` and `known_image_match` as inputs. `evidence/compute_signals.py` computes them from the real images in captured posts instead: a perceptual-hash match against confirmed fakes, and an optional detector score. It needs `Pillow` and `ImageHash` (`transformers` and `torch` for the Hugging Face detector). For the 8-post pilot run `./run_pilot.sh` (or `DETECTOR_MODEL=Smogy/SMOGY-Ai-images-detector ./run_pilot.sh` for detector scores); `RUN_REAL_DATA.md` explains each step. Results on real posts are reported separately from the synthetic fixtures.
 
 ## Results and limitations
 
