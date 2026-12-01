@@ -1,0 +1,22 @@
+POST R02  (real)  https://bsky.app/profile/billmccarthy.bsky.social/post/3moja3xhxms24
+  text:     This image purporting to show an Iranian footballer holding up a backpack as a tribute to victims of the Minab school attack before the team's World Cup match against Ne…
+  alt text: (none)
+  quoted:   (none)
+
+IMAGE SIGNALS
+  images processed: 2/2  (already downloaded; read from the local cache)
+  hash vs known fakes: not checked: no reference images for this post
+  detector score: 0.7889  (Smogy/SMOGY-Ai-images-detector)
+
+CHECKS (layered mode, threshold 0.80)
+  1. Post has a direct image?                  yes
+  2. Human review verdict?                     none
+  3. Disclosure words in post/alt text?        "AI-generated"
+  4. Authenticity claim words?                 none
+  5. Debunk / satire / fact-check words?       "factcheck", "fake", "purporting"
+  6. Quoted post adds disclosure/context?      no
+  7. Strong image signal?                      no  (score 0.79 < 0.80; known-fake match no)
+
+DECISION: (no label)
+  because: Context: the post debunks or satirizes the image
+  reference label: none  -> agrees

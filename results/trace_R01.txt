@@ -1,0 +1,22 @@
+POST R01  (real)  https://bsky.app/profile/georgiadipirro.bsky.social/post/3mofnzwayec2t
+  text:     Paying Tribute to the 168 school girls murdered by Donald Trump
+  alt text: (none)
+  quoted:   (none)
+
+IMAGE SIGNALS
+  images processed: 1/1  (already downloaded; read from the local cache)
+  hash vs known fakes: not checked: no reference images for this post
+  detector score: 0.9901  (Smogy/SMOGY-Ai-images-detector)
+
+CHECKS (layered mode, threshold 0.80)
+  1. Post has a direct image?                  yes
+  2. Human review verdict?                     none
+  3. Disclosure words in post/alt text?        none
+  4. Authenticity claim words?                 none
+  5. Debunk / satire / fact-check words?       none
+  6. Quoted post adds disclosure/context?      no
+  7. Strong image signal?                      yes  (score 0.99 >= 0.80; known-fake match no)
+
+DECISION: likely-synthetic
+  because: Layer 2: high AI-image score, no disclosure or debunk context
+  reference label: likely-synthetic  -> agrees

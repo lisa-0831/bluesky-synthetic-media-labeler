@@ -1,0 +1,7 @@
+post_id,scenario,expected_label,predicted_label,review_required,reason
+R01,misleading_candidate,likely-synthetic,,False,No strong image evidence
+R02,debunk,,,False,Context: the post debunks or satirizes the image
+R03,debunk,,,False,Context: the post debunks or satirizes the image
+R06,debunk_documents,,,False,Context: the post debunks or satirizes the image
+R07,cross_platform_context_shift,likely-synthetic,,False,No strong image evidence
+R08,ambiguous_authenticity,likely-synthetic,,False,No strong image evidence

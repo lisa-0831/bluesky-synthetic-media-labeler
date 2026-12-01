@@ -1,0 +1,8 @@
+layered | n=150 threshold=0.80 exact-label accuracy=86.7%
+  ai-disclosed: TP=20 FP=0 FN=0 TN=130  accuracy=100.0% precision=100.0% recall=100.0%
+  likely-synthetic: TP=30 FP=10 FN=10 TN=100  accuracy=86.7% precision=75.0% recall=75.0%
+  confirmed-deceptive: TP=10 FP=0 FN=0 TN=140  accuracy=100.0% precision=100.0% recall=100.0%
+  review queue=70/150 | median decision=10.1 µs
+  peak traced allocations=45.8 KiB | rule-stage network requests=0
+   10  authentic_detector_error: (none) -> likely-synthetic
+   10  weak_detector: likely-synthetic -> (none)
