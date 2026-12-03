@@ -19,6 +19,45 @@ AUTHENTICITY = re.compile(
     r"\b(?:breaking|actual photo|real photo|unedited|official photo|proof|never altered)\b", re.I
 )
 LABELS = ("ai-disclosed", "likely-synthetic", "confirmed-deceptive")
+# Layered mode (Assignment 2 architecture): wider debunk/satire vocabulary than CONTEXT.
+DEBUNK = re.compile(
+    r"\b(?:fact[- ]?check(?:ed|ing)?|debunk(?:ed|ing)?|satire|satirical|parody|fake|fabricated|false(?:ly)?|hoax|"
+    r"misleading|doctored|manipulated|purport(?:s|ed|ing)?|not real|isn'?t real|not authentic|for illustration)\b",
+    re.I,
+)
+REVIEW_LOW = 0.5
+
+
+def moderate_layered(post, threshold=0.8):
+    """Three-layer decision from the Assignment 2 proposal.
+
+    Layer 1 disclosure -> ai-disclosed. Context check: debunks and satire are never warned.
+    Layer 3 known-fake hash match -> likely-synthetic + review (a reviewer may confirm).
+    Layer 2 detector score >= threshold with no disclosure or debunk -> likely-synthetic.
+    Uncertain scores or explicit authenticity claims without strong evidence -> review only.
+    """
+    if post["has_image"] == "0":
+        return "", False, "Image required"
+    if post["review_verdict"] == "deceptive":
+        return "confirmed-deceptive", False, "Human-confirmed deceptive presentation"
+    own = " ".join((post["text"], post["alt_text"]))
+    score = float(post["synthetic_score"]) if post["synthetic_score"] else None
+    matched = post["known_image_match"] == "1"
+    strong = matched or (score is not None and score >= threshold)
+    debunk = bool(DEBUNK.search(own) or DEBUNK.search(post["quote_text"]) or DISCLOSURE.search(post["quote_text"]))
+    if DISCLOSURE.search(own) and not debunk and not AUTHENTICITY.search(own):
+        return "ai-disclosed", False, "Layer 1: the poster discloses AI use"
+    if post["review_verdict"] == "cleared":
+        return "", False, "Human review cleared the warning"
+    if debunk:
+        return "", strong, "Context: the post debunks or satirizes the image" + ("; match sent to review" if strong else "")
+    if matched:
+        return "likely-synthetic", True, "Layer 3: image matches a fact-checker-confirmed fake; reviewer can confirm"
+    if strong:
+        return "likely-synthetic", False, "Layer 2: high AI-image score, no disclosure or debunk context"
+    if (score is not None and score >= REVIEW_LOW) or AUTHENTICITY.search(own):
+        return "", True, "Layer 2: uncertain image signal; manual review"
+    return "", False, "No strong image evidence"
 
 
 def moderate_post(post, threshold=0.8, baseline=False):
@@ -113,7 +152,10 @@ def run(posts, mode, threshold, signals=None):
     tracemalloc.start()
     for post in posts:
         start = perf_counter_ns()
-        label, review, reason = moderate_post(post, threshold, mode == "baseline")
+        if mode == "layered":
+            label, review, reason = moderate_layered(post, threshold)
+        else:
+            label, review, reason = moderate_post(post, threshold, mode == "baseline")
         timings.append(perf_counter_ns() - start)
         results.append({
             "post_id": post["post_id"], "scenario": post["scenario"],
@@ -144,7 +186,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path(__file__).with_name("data.csv"))
     parser.add_argument("--split", choices=("dev", "test"), default="test")
-    parser.add_argument("--mode", choices=("baseline", "context", "both"), default="both")
+    parser.add_argument("--mode", choices=("baseline", "context", "layered", "both", "all"), default="both")
     parser.add_argument("--threshold", type=float, default=0.8)
     parser.add_argument("--predictions", type=Path, help="Write per-post decisions for the last mode")
     parser.add_argument("--signals", type=Path,
@@ -158,7 +200,7 @@ def main():
         parser.error(str(error))
     if not posts:
         parser.error(f"No rows for split {args.split}")
-    modes = ("baseline", "context") if args.mode == "both" else (args.mode,)
+    modes = {"both": ("baseline", "context"), "all": ("baseline", "context", "layered")}.get(args.mode, (args.mode,))
     for mode in modes:
         results = run(posts, mode, args.threshold, args.signals)
     if args.predictions:

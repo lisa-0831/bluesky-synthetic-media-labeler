@@ -45,3 +45,30 @@ class LabelerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LayeredModeTests(unittest.TestCase):
+    """Assignment 2 layered design: disclosure, debunk context, known-fake match, detector score."""
+
+    def post(self, text, score="", match="0", quote=""):
+        return dict(has_image="1", text=text, alt_text="", quote_text=quote, synthetic_score=score,
+                    known_image_match=match, review_verdict="")
+
+    def test_debunk_wording_beats_ai_generated(self):
+        from policy_proposal_labeler import moderate_layered
+        label, review, _ = moderate_layered(self.post("This AI-generated image is fake.", "0.95"))
+        self.assertEqual((label, review), ("", True))
+
+    def test_undisclosed_high_score_is_warned_without_authenticity_words(self):
+        from policy_proposal_labeler import moderate_layered
+        self.assertEqual(moderate_layered(self.post("Tribute at the match tonight", "0.92"))[0], "likely-synthetic")
+
+    def test_known_fake_match_warns_and_routes_to_review(self):
+        from policy_proposal_labeler import moderate_layered
+        self.assertEqual(moderate_layered(self.post("Look at this", match="1"))[:2], ("likely-synthetic", True))
+
+    def test_creator_disclosure_and_uncertain_scores(self):
+        from policy_proposal_labeler import moderate_layered
+        self.assertEqual(moderate_layered(self.post("#AIart sunset", "0.97"))[0], "ai-disclosed")
+        self.assertEqual(moderate_layered(self.post("Crowd today", "0.6"))[:2], ("", True))
+        self.assertEqual(moderate_layered(self.post("Crowd today", "0.2"))[:2], ("", False))

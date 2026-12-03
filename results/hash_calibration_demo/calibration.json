@@ -1,0 +1,6 @@
+{
+  "hamming_threshold": 19,
+  "images": 12,
+  "different_pairs": 66,
+  "min_different_distance": 20
+}

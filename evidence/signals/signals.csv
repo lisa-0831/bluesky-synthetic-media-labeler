@@ -1,0 +1,9 @@
+case_id,post_url,status,has_direct_image,image_count,images_hashed,images_scored,nearest_ref,hamming,hamming_threshold,known_image_match,detector_name,detector_version,synthetic_score,fetch_ms,hash_ms,detect_ms,bytes_downloaded,network_requests,cache_hits,computed_at_utc
+R01,https://bsky.app/profile/georgiadipirro.bsky.social/post/3mofnzwayec2t,ok,1,1,1,1,,,18,,Smogy/SMOGY-Ai-images-detector,,0.9901,0.0,10.6,3293.5,0,0,1,2026-11-30T19:54:08+00:00
+R02,https://bsky.app/profile/billmccarthy.bsky.social/post/3moja3xhxms24,ok,1,2,2,2,,,18,,Smogy/SMOGY-Ai-images-detector,,0.7889,0.0,8.4,376.1,0,0,2,2026-11-30T19:54:09+00:00
+R03,https://bsky.app/profile/shayan86.bsky.social/post/3ld57wi4rsc2p,ok,1,1,1,1,,,18,,Smogy/SMOGY-Ai-images-detector,,0.9999,0.0,7.3,205.0,0,0,1,2026-11-30T19:54:09+00:00
+R04,https://bsky.app/profile/mrradar.bsky.social/post/3mttpsmhu6s2d,no_direct_image,0,0,0,0,,,18,,Smogy/SMOGY-Ai-images-detector,,,0.0,0.0,0.0,0,0,0,2026-11-30T19:54:09+00:00
+R05,https://bsky.app/profile/matttomic.bsky.social/post/3lsotalkuf22t,no_direct_image,0,0,0,0,,,18,,Smogy/SMOGY-Ai-images-detector,,,0.0,0.0,0.0,0,0,0,2026-11-30T19:54:09+00:00
+R06,https://bsky.app/profile/caseynewton.bsky.social/post/3mbprbnxkos2c,ok,1,1,1,1,,,18,,Smogy/SMOGY-Ai-images-detector,,0.0000,0.0,5.8,183.0,0,0,1,2026-11-30T19:54:09+00:00
+R07,https://bsky.app/profile/joncooper-us.bsky.social/post/3mkan5tdzs22n,ok,1,1,1,1,,,18,,Smogy/SMOGY-Ai-images-detector,,1.0000,0.0,3.8,188.7,0,0,1,2026-11-30T19:54:09+00:00
+R08,https://bsky.app/profile/markosilberhand.bsky.social/post/3m627ytb6es2k,ok,1,1,1,1,,,18,,Smogy/SMOGY-Ai-images-detector,,0.9213,0.0,2.8,187.0,0,0,1,2026-11-30T19:54:10+00:00

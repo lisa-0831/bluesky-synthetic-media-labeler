@@ -1,0 +1,16 @@
+post_id,split,source_type,media_group,scenario,text,alt_text,quote_text,synthetic_score,known_image_match,has_image,review_verdict,expected_label
+R01,test,real,iran-backpack,misleading_candidate,Paying Tribute to the 168 school girls murdered by Donald Trump,,,0.9901,0,1,,likely-synthetic
+R02,test,real,iran-backpack,debunk,"This image purporting to show an Iranian footballer holding up a backpack as a tribute to victims of the Minab school attack before the team's World Cup match against New Zealand is an AI-generated fake.
+
+The player is fictional and his kit is inauthentic.
+
+factcheck.afp.com/doc.afp.com....",,,0.7889,0,1,,
+R03,test,real,assad-carlson,debunk,"An AI-generated image of Bashar al-Assad and Tucker Carlson meeting in Moscow is making the rounds online, which needless to say, is fake.",,,0.9999,0,1,,
+R06,test,real,delivery-hoax,debunk_documents,The author of a viral Reddit thread alleging fraud at a food delivery company tried to back up his claim by sending me AI-generated documents. Today I'm publishing those documents in the hopes that it helps other reporter see what we're up against in the age of AI www.platformer.news/fake-uber-ea...,"The whistleblower, for his part, worked to amp up the pressure. He told me he had shared the document with other reporters, putting me into a competitive crunch. He asked when I thought I would publish. I asked him if he could point me to any current or former coworkers of his who could help me understand the document better. “Not really,” he said.
+
+By this point, alarm bells were starting to ring. I wondered if the employee badge the whistleblower had shared with me might have been AI-generated. While AI systems are notoriously unreliable at identifying their own outputs, Google Gemini can detect SynthID watermarks embedded in images that it produces. I uploaded the badge to Gemini and asked if Gemini had made it. “Most or all of this image was edited or generated with Google AI,” it said.",,0.0000,0,1,,
+R07,test,real,white-house-sleep-parody,cross_platform_context_shift,This photo should be on the front page of every single newspaper in America today.,,,1.0000,0,1,,likely-synthetic
+R08,test,real,walmart-clearance,ambiguous_authenticity,".
+Meanwhile in ""MAGA-Land"" . . .
+
+💠       🧐       💠",,,0.9213,0,1,,likely-synthetic

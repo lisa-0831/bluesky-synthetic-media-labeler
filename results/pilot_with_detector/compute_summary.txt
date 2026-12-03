@@ -1,0 +1,7 @@
+Image signals (2026-11-30 19:54 UTC) from ~/bluesky-synthetic-media-labeler/evidence/local_capture/20261130T184832752204Z/post_snapshots.csv
+posts=8 images=7 statuses={'ok': 6, 'no_direct_image': 2}
+detector=Smogy/SMOGY-Ai-images-detector
+hamming threshold=18 known-image matches=0
+network requests=0 cache hits=7 bytes downloaded=0
+per image ms: fetch median=0.0 p95=0.0 | hash median=5.80 | detect median=188.7 p95=3293.5
+peak process memory (RSS)=1433.1 MiB

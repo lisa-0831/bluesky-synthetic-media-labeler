@@ -1,9 +1,9 @@
 case_id,scope,reference_label,images,detector_score,hash_signal,labeler_decision,review_required,agrees,reason,fetch_ms,detect_ms,network_requests
-R01,in_scope,likely-synthetic,1,,not checked (no reference images),none,False,no,Insufficient evidence for an automated warning,298.2,0.0,1
-R02,in_scope,none,2,,not checked (no reference images),ai-disclosed,False,no,Apparent disclosure in post or alt text,1572.5,0.0,2
-R03,in_scope,none,1,,not checked (no reference images),ai-disclosed,False,no,Apparent disclosure in post or alt text,1101.3,0.0,1
+R01,in_scope,likely-synthetic,1,0.9901,not checked (no reference images),likely-synthetic,False,yes,"Layer 2: high AI-image score, no disclosure or debunk context",0.0,3293.5,0
+R02,in_scope,none,2,0.7889,not checked (no reference images),none,False,yes,Context: the post debunks or satirizes the image,0.0,376.1,0
+R03,in_scope,none,1,0.9999,not checked (no reference images),none,True,yes,Context: the post debunks or satirizes the image; match sent to review,0.0,205.0,0
 R04,out_of_scope,none,0,,,excluded: scope=out_of_scope,,,,0.0,0.0,0
 R05,out_of_scope,none,0,,,excluded: scope=out_of_scope,,,,0.0,0.0,0
-R06,in_scope,none,1,,not checked (no reference images),ai-disclosed,False,no,Apparent disclosure in post or alt text,898.6,0.0,1
-R07,in_scope,likely-synthetic,1,,not checked (no reference images),none,False,no,Insufficient evidence for an automated warning,112.2,0.0,1
-R08,in_scope,likely-synthetic,1,,not checked (no reference images),none,False,no,Insufficient evidence for an automated warning,948.7,0.0,1
+R06,in_scope,none,1,0.0000,not checked (no reference images),none,False,yes,Context: the post debunks or satirizes the image,0.0,183.0,0
+R07,in_scope,likely-synthetic,1,1.0000,not checked (no reference images),likely-synthetic,False,yes,"Layer 2: high AI-image score, no disclosure or debunk context",0.0,188.7,0
+R08,in_scope,likely-synthetic,1,0.9213,not checked (no reference images),likely-synthetic,False,yes,"Layer 2: high AI-image score, no disclosure or debunk context",0.0,187.0,0

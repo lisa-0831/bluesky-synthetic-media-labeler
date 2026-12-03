@@ -4,17 +4,29 @@ CS 5342 Assignment 3. Anuradha Yeole (asy26), Lisa Wang (pw493), Sahithya Swamin
 
 This local prototype targets deceptive synthetic imagery presented as authentic evidence about real people or events. It models image-bearing Bluesky posts, including original captions, alt text and quoted context. The command runs offline and never publishes labels.
 
-## Run the demo
+## Reproduce the submitted results offline
 
-Requires Python 3.9 or later. The synthetic demo uses the standard library; the real-image pipeline also needs `Pillow` and `ImageHash`. Run from this folder.
+Requires Python 3.9 or later. Run from the repository root. The following commands use the standard library and the supplied datasets; they do not contact Bluesky, download a model or overwrite the archived predictions.
 
 ```sh
 python3 -m unittest -v
-python3 policy_proposal_labeler.py --split dev --mode context
-python3 policy_proposal_labeler.py --predictions predictions.csv
+python3 -m unittest discover -s evidence -p 'test_fetch_public_posts.py' -v
+python3 policy_proposal_labeler.py --mode all --threshold 0.80
+python3 policy_proposal_labeler.py --data real_data.csv --split test --mode all --threshold 0.80 --signals evidence/signals/signals.csv
+python3 evidence/explain_post.py R01
 ```
 
-The last command runs the image-signal baseline and contextual labeler on the test split. It writes the contextual decisions. Pass `--threshold` to compare score cutoffs and `--data` to run another dataset with the same schema.
+The synthetic run compares `baseline`, `context` and `layered` on 150 test posts. The final layered results are 86.7% exact-label accuracy, 75% `likely-synthetic` precision and recall, and 70/150 posts routed to review. The real-post run uses the saved SMOGY scores and reproduces 6/6 agreement with adjudicated labels in layered mode. `--signals` reports the recorded image-stage costs; it does not rerun image detection. Timings for the local rule stage may differ by machine.
+
+Without `--mode all`, the CLI defaults to `both` (baseline and initial context only). Use `--mode layered` for the final classifier alone. If saving fresh predictions, pass a new path (e.g. `--predictions reproduced_synthetic.csv`); the CLI writes predictions for the last mode run.
+
+To run the complete offline unit-test suite (35 test methods: 9 labeler, 6 retrieval and 20 image-signal tests), install the image dependencies first:
+
+```sh
+python3 -m pip install Pillow ImageHash
+python3 -m unittest -v
+python3 -m unittest discover -s evidence -p 'test_*.py' -v
+```
 
 ## Files
 
@@ -22,28 +34,56 @@ The last command runs the image-signal baseline and contextual labeler on the te
 |---|---|
 | `policy_proposal_labeler.py` | Classification, review routing and evaluation CLI |
 | `data.csv` | 45 development and 150 test fixtures for 15 recurring scenario types |
-| `test_labeler.py` | Unit checks for paired context, review, split and missing evidence |
-| `results.txt` | Example evaluation output with counts and local performance measurements |
-| `predictions.csv` | Per-post contextual decisions and review flags for error analysis |
+| `test_labeler.py` | 9 tests covering the initial and layered rules, review, splits and missing evidence |
+| `results.txt` | Archived initial baseline/context evaluation, not the final layered results |
+| `predictions.csv` | Archived initial context predictions |
 | `ANNOTATION_AND_HANDOFF.md` | Annotation rubric, limitations and next steps |
 | `RUN_REAL_DATA.md` | Step-by-step commands for the real-post pipeline |
 | `evidence/compute_signals.py` | Real image signals: reference hashes, threshold calibration, download + pHash + detector, export to `real_data.csv` |
 | `evidence/test_compute_signals.py` | 20 offline tests (mocked downloads, cache, aggregation, exclusions, calibration, hashtag fix) |
 | `evidence/export_demo_photos.py` | Exports scikit-image's bundled photos for the calibration method check |
-| `evidence/reference_fakes.csv` | 23 fact-checker-confirmed AI images: source, detection basis, Bluesky search terms |
-| `evidence/new_candidates.csv`, `evidence/COLLECTION_PLAN.md` | 3 seed posts and the plan to reach about 150 real posts |
+| `evidence/reference_fakes.csv` | 23 reference catalog records; original image files are not included and were not used in the real pilot |
+| `evidence/new_candidates.csv`, `evidence/COLLECTION_PLAN.md` | Exploratory seeds and earlier expansion plan, not part of the submitted 8-post pilot |
+| `evidence/explain_post.py` | Step-by-step trace of how the labeler decides one post (`python3 evidence/explain_post.py R01`) |
 | `run_pilot.sh` | One command for the demo: tests, synthetic run, real-post pilot, case table |
-| `results/` | Pilot finding, calibration method check, synthetic rerun (see `results/RESULTS.md`) |
+| `real_data.csv`, `real_data_exclusions.csv` | Final six eligible real-post rows and the two exclusions |
+| `evidence/adjudicated.csv` | Final scope decisions and reference labels for all eight candidates |
+| `evidence/real_evidence_candidates.csv`, `evidence/annotation_template.csv`, `evidence/integration_template.csv` | Source evidence and annotation/integration handoff worksheets |
+| `evidence/fetch_public_posts.py`, `evidence/test_fetch_public_posts.py` | Public API capture helper and six offline tests |
+| `evidence/signals/` | Saved post-level and image-level SMOGY signals for the final pilot |
+| `evidence/README.md`, `evidence/reference_images/README.md`, `evidence/control_images/README.md` | Evidence collection and image preparation guidance |
+| `AUGUST_EVALUATION_NOTES.md` | Initial synthetic evaluation and annotation methodology |
+| `results/` | Archived outputs for the initial and final experiments; see `results/RESULTS.md` for the file map |
 
 ## Real image signals
 
-The synthetic fixtures above supply `synthetic_score` and `known_image_match` as inputs. `evidence/compute_signals.py` computes them from the real images in captured posts instead: a perceptual-hash match against confirmed fakes, and an optional detector score. It needs `Pillow` and `ImageHash` (`transformers` and `torch` for the Hugging Face detector). For the 8-post pilot run `./run_pilot.sh` (or `DETECTOR_MODEL=Smogy/SMOGY-Ai-images-detector ./run_pilot.sh` for detector scores); `RUN_REAL_DATA.md` explains each step. Results on real posts are reported separately from the synthetic fixtures.
+The synthetic fixtures supply simulated `synthetic_score`, `known_image_match` and reviewer verdicts. For real posts, `evidence/compute_signals.py` can download images, calculate perceptual hashes and obtain detector scores. The final real pilot uses SMOGY scores, not reference-image hash matches: the original reference images were not collected. The saved scores in `real_data.csv` and `evidence/signals/` allow offline reproduction of the policy decisions.
+
+For a fresh end-to-end run, use a separate working copy so that newly fetched posts or scores do not overwrite the submitted evidence and results. Install Pillow, ImageHash, transformers and torch, then run:
+
+```sh
+DETECTOR_MODEL=Smogy/SMOGY-Ai-images-detector bash run_pilot.sh
+```
+
+This requires internet access and may return different data or timings if posts or the model change. Running without `DETECTOR_MODEL` omits detector inference and is not the reported final pilot. See `RUN_REAL_DATA.md` for details and optional hash calibration.
 
 ## Results and limitations
 
-The provisional 0.80 cutoff illustrates how context changes outcomes. On 150 synthetic rows, exact-label accuracy rose from 40% to 80%. Warning precision rose from 27.3% to 66.7% and recall went from 75% to 50%. The contextual rules suppressed warnings on the debunking and parody fixtures. They still flagged 10 authentic images with misleading detector scores. They missed 10 implicitly framed claims and 10 cases with weak image evidence. The latter 10 entered the review queue, which contained 50 posts overall.
+At threshold 0.80:
 
-Development sweep for the contextual warning:
+| Measure | Image-only baseline | Initial context | Final layered |
+|---|---:|---:|---:|
+| Synthetic exact-label accuracy (150 posts) | 40.0% | 80.0% | 86.7% |
+| `likely-synthetic` precision | 27.3% | 66.7% | 75.0% |
+| `likely-synthetic` recall | 75.0% | 50.0% | 75.0% |
+| Synthetic review queue | 0/150 | 50/150 | 70/150 |
+| Real pilot label agreement (6 in-scope posts) | 5/6 | 0/6 | 6/6 |
+
+The initial contextual rules reduced false warnings from 80 to 10 but missed 20 warnings. The layered rules recovered ten implicit-authenticity cases while retaining ten false warnings and ten missed weak-signal cases. The review queue grew to 70/150.
+
+Two annotators initially agreed on 7/8 real cases (87.5%); six cases were included after adjudication. The six posts informed the rule revisions, so the 6/6 result is not an independent estimate of real-world accuracy. The 150 synthetic rows use simulated scores, matches and reviewer verdicts, and repeat scenario templates. Neither dataset estimates platform-wide prevalence or generalization. The reference-image hash database was not exercised in the real pilot; the separate calibration method check used 12 real photographs. See `results/RESULTS.md` for measured costs and the exact archived outputs.
+
+Historical development sweep for the initial contextual warning (45 dev fixtures):
 
 | Score cutoff | Warning precision | Warning recall | Review queue |
 |---|---:|---:|---:|
@@ -52,4 +92,4 @@ Development sweep for the contextual warning:
 | 0.80 | 66.7% | 50.0% | 15/45 |
 | 0.92 | 100.0% | 50.0% | 18/45 |
 
-Use these numbers for a reproducible prototype demo. All rows are fictional post snapshots. The image scores, hash-match flags and review verdicts are simulated inputs. Cases repeat the same scenario templates across fictional events, so these results do not estimate performance on Bluesky. The confirmation metric checks how the program applies a supplied reviewer decision. The reported timing and traced allocations cover local policy execution and result bookkeeping. A real experiment should also time image acquisition, detector inference and human review.
+The sweep is retained as an initial experiment, not a new threshold-selection claim for the final layered rules. The submitted comparison uses 0.80 throughout. The confirmation metric checks application of supplied reviewer verdicts; it is not a measurement of human-review accuracy. Human-review time remains a future measurement.

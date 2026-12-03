@@ -1,5 +1,9 @@
 # Real-world evidence and annotation handoff
 
+## Final pilot status
+
+The collection notes below document the original November 28 evidence handoff, before independent annotation and detector integration. The final adjudicated labels are in `adjudicated.csv`; six posts were included and R04/R05 were excluded. The final SMOGY image signals are in `signals/` and the runnable pilot is `../real_data.csv`. The final layered classifier agrees with all six in-scope reference labels, but these cases informed rule revisions and are not an independent test. No reference-image hash matching was exercised in the pilot. See `../results/RESULTS.md` and `../README.md` for final results and offline reproduction commands. The original worksheets and collection-stage limitations below are retained as provenance, not as outstanding submission tasks.
+
 ## Scope and collection method
 
 This is a small, purposively selected public-post sample for the CS 5342 Group 2 image-only Bluesky moderation prototype. Targeted searches for AI imagery, fact checks, and context changes were followed to public posts and independent fact-check-linked archives. We retain eight references: five candidates with external evidence about their reported image incidents (R01–R03, R07–R08), and three exploratory/boundary leads (R04–R06). This is not a representative sample or prevalence estimate. Five evidence-backed candidates does not mean five proven deceptive posts. The original 45 development and 150 test synthetic fixtures are unchanged.

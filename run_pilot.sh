@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # End-to-end demo: tests, synthetic evaluation, then the real-post pilot.
-# Usage:  ./run_pilot.sh                      (hash + context only, no detector)
-#         DETECTOR_MODEL=Smogy/SMOGY-Ai-images-detector ./run_pilot.sh
+# Usage:  DETECTOR_MODEL=Smogy/SMOGY-Ai-images-detector ./run_pilot.sh   (recommended)
+#         bash run_pilot.sh                  (no detector; not the reported final pilot)
+# Fresh runs may overwrite saved outputs. Use a separate copy; see README for offline reproduction.
 # Recording:  PAUSE=1 SKIP_FETCH=1 DETECTOR_MODEL=... ./run_pilot.sh
 # Optional: AI_LABEL=<label> if the model's AI class is not named artificial/ai/fake/synthetic.
 #           THRESHOLD=0.80 (score cutoff for the warning; same as the synthetic run).
@@ -21,7 +22,7 @@ python3 -m unittest
 python3 -m unittest discover -s evidence -p 'test_*.py'
 
 step "2. Synthetic evaluation (150 test fixtures)"
-python3 policy_proposal_labeler.py --threshold "$THRESHOLD"
+python3 policy_proposal_labeler.py --mode all --threshold "$THRESHOLD"
 
 step "3. Capture the real posts (skip with SKIP_FETCH=1 to reuse the latest capture)"
 if [ "${SKIP_FETCH:-0}" != "1" ]; then
@@ -42,8 +43,9 @@ step "5. Join with the adjudicated labels"
 python3 evidence/compute_signals.py build-eval --allow-missing-hash
 
 step "6. Labeler on the pilot"
-# Baseline (image signals only) first, then context; predictions are written for context.
-python3 policy_proposal_labeler.py --data real_data.csv --split test --mode both \
+# Baseline (image signals only), original context rules, then the layered Assignment 2 design;
+# predictions are written for the layered mode.
+python3 policy_proposal_labeler.py --data real_data.csv --split test --mode all \
   --threshold "$THRESHOLD" --signals evidence/signals/signals.csv \
   --predictions results/pilot_predictions.csv
 
